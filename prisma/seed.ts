@@ -44,7 +44,7 @@ async function main() {
           "Premium noise-cancelling wireless earbuds with 30-hour battery life and hi-res audio support.",
         price: 4999.0,
         sku: "WEP-001",
-        imageUrl: "/products/earbuds.svg",
+        imageUrl: "/products/earbuds.png",
       },
     }),
     prisma.product.create({
@@ -54,7 +54,7 @@ async function main() {
           "12-in-1 USB-C hub with dual HDMI, ethernet, SD card reader, and 100W PD charging.",
         price: 3499.0,
         sku: "UCH-002",
-        imageUrl: "/products/hub.svg",
+        imageUrl: "/products/hub.png",
       },
     }),
     prisma.product.create({
@@ -64,7 +64,7 @@ async function main() {
           "Hot-swappable mechanical keyboard with RGB backlighting, gasket-mount design, and PBT keycaps.",
         price: 7999.0,
         sku: "MKB-003",
-        imageUrl: "/products/keyboard.svg",
+        imageUrl: "/products/keyboard.png",
       },
     }),
     prisma.product.create({
@@ -74,7 +74,7 @@ async function main() {
           "Ultra-slim 1080p IPS portable monitor with USB-C and mini-HDMI connectivity. Perfect for remote work.",
         price: 12999.0,
         sku: "PMN-004",
-        imageUrl: "/products/monitor.svg",
+        imageUrl: "/products/monitor.png",
       },
     }),
     prisma.product.create({
@@ -84,7 +84,57 @@ async function main() {
           "Advanced fitness tracker with AMOLED display, SpO2 monitoring, GPS, and 14-day battery life.",
         price: 8999.0,
         sku: "SFW-005",
-        imageUrl: "/products/watch.svg",
+        imageUrl: "/products/watch.png",
+      },
+    }),
+    prisma.product.create({
+      data: {
+        name: "Wireless Headphones ANC",
+        description:
+          "Premium over-ear wireless headphones with active noise cancelling, 40-hour battery life, and high-res audio.",
+        price: 14999.0,
+        sku: "WHP-006",
+        imageUrl: "/products/headphones.png",
+      },
+    }),
+    prisma.product.create({
+      data: {
+        name: "Ergonomic Wireless Mouse",
+        description:
+          "High-precision ergonomic wireless mouse with comfortable vertical design and customizable buttons.",
+        price: 2499.0,
+        sku: "EOM-007",
+        imageUrl: "/products/mouse.png",
+      },
+    }),
+    prisma.product.create({
+      data: {
+        name: "Ultra-HD 4K Webcam",
+        description:
+          "Professional 4K streaming webcam with autofocussing lens, dual microphones, and privacy cover.",
+        price: 5999.0,
+        sku: "UWC-008",
+        imageUrl: "/products/webcam.png",
+      },
+    }),
+    prisma.product.create({
+      data: {
+        name: "RGB Desk Light Bar",
+        description:
+          "Smart RGB ambient light bar with dynamic music sync, app control, and multiple color scenes.",
+        price: 1999.0,
+        sku: "DLB-009",
+        imageUrl: "/products/lightbar.png",
+      },
+    }),
+    prisma.product.create({
+      data: {
+        name: "Fast Wireless Charger 3-in-1",
+        description:
+          "Sleek 3-in-1 fast wireless charging stand for your smartphone, smartwatch, and earbud case.",
+        price: 2999.0,
+        sku: "FWC-010",
+        imageUrl: "/products/charger.png",
       },
     }),
   ]);
@@ -114,6 +164,26 @@ async function main() {
     { productIdx: 4, warehouseIdx: 0, total: 30, reserved: 0 },
     { productIdx: 4, warehouseIdx: 1, total: 1, reserved: 0 }, // Very low!
     { productIdx: 4, warehouseIdx: 2, total: 18, reserved: 0 },
+    // Wireless Headphones ANC
+    { productIdx: 5, warehouseIdx: 0, total: 12, reserved: 0 },
+    { productIdx: 5, warehouseIdx: 1, total: 8, reserved: 0 },
+    { productIdx: 5, warehouseIdx: 2, total: 15, reserved: 0 },
+    // Ergonomic Wireless Mouse
+    { productIdx: 6, warehouseIdx: 0, total: 40, reserved: 0 },
+    { productIdx: 6, warehouseIdx: 1, total: 25, reserved: 0 },
+    { productIdx: 6, warehouseIdx: 2, total: 30, reserved: 0 },
+    // Ultra-HD 4K Webcam
+    { productIdx: 7, warehouseIdx: 0, total: 6, reserved: 0 },
+    { productIdx: 7, warehouseIdx: 1, total: 14, reserved: 0 },
+    { productIdx: 7, warehouseIdx: 2, total: 3, reserved: 0 }, // Low stock!
+    // RGB Desk Light Bar
+    { productIdx: 8, warehouseIdx: 0, total: 18, reserved: 0 },
+    { productIdx: 8, warehouseIdx: 1, total: 22, reserved: 0 },
+    { productIdx: 8, warehouseIdx: 2, total: 5, reserved: 0 },
+    // Fast Wireless Charger 3-in-1
+    { productIdx: 9, warehouseIdx: 0, total: 15, reserved: 0 },
+    { productIdx: 9, warehouseIdx: 1, total: 9, reserved: 0 },
+    { productIdx: 9, warehouseIdx: 2, total: 11, reserved: 0 },
   ];
 
   await Promise.all(

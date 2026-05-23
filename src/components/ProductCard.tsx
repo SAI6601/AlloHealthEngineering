@@ -32,6 +32,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onReserved }: ProductCardProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   const totalAvailable = product.stockLevels.reduce(
     (sum, sl) => sum + sl.availableStock,
@@ -45,8 +46,17 @@ export function ProductCard({ product, onReserved }: ProductCardProps) {
       <div className="glass-card group rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 animate-fade-in">
         {/* Product Image Area */}
         <div className="relative h-44 bg-gradient-to-br from-secondary/80 to-muted flex items-center justify-center overflow-hidden">
+          {product.imageUrl && !imageError ? (
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <Package className="h-16 w-16 text-muted-foreground/30 group-hover:text-primary/20 transition-colors duration-500 group-hover:scale-110 transform" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent z-10" />
-          <Package className="h-16 w-16 text-muted-foreground/30 group-hover:text-primary/20 transition-colors duration-500 group-hover:scale-110 transform" />
 
           {/* SKU badge */}
           <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-background/70 backdrop-blur-sm px-2.5 py-1 border border-border/50">
